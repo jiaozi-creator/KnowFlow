@@ -1,0 +1,41 @@
+PASS 1  片段按 ID 去重
+PASS 2  检测到时限差异，暂停等待确认
+两处交付时限的写法不同（7 天 / 15 个工作日），请核对适用范围、起算点和优先级。
+[101] 销售手册（虚构示例）规定，标准版产品可在下单后 7 天交付。定制订单须先咨询交付团队。
+[201] 合同条款（虚构示例）规定，标准版产品自收到首付款后 15 个工作日内交付。更短时限需另签补充协议。
+PASS 3  确认
+PASS 4  驳回
+PASS 5  取消
+PASS 6  不能绕过证据直接建单
+PASS 7  拦截重复审批
+PASS 8  等待确认时禁止 Agent 继续执行
+PASS 9  重复查询被阻止
+PASS 10  白名单外工具被阻止
+PASS 11  拒绝同源或伪造引文 #101
+PASS 12  拒绝同源或伪造引文 #999
+PASS 13  拒绝同源或伪造引文 #201
+PASS 14  单文档不生成提案
+PASS 15  限制搜索循环
+PASS 16  历史状态未被修改
+PASS 17  核验角色会接管待检查提案
+PASS 18  未通过核验时不能审批
+PASS 19  核验角色不可调用搜索工具
+PASS 20  补证保留来源并撤销旧提案
+PASS 21  核验可拒绝
+PASS 22  通过核验仍需人审
+PASS 23  首次退避 2s
+PASS 24  第二次退避 4s
+PASS 25  连续三次失败停止
+PASS 26  配置错误不重试
+PASS 27  成功清空连续失败计数
+PASS 28  总预算覆盖重试预算
+PASS 29  跨通道融合去重
+PASS 30  优先覆盖不同来源
+PASS 31  中文 BM25
+PASS 32  无词项时不伪造结果
+PASS 33  中英文及数字分词
+Java 21.0.13.1+2-1-deb13u1-Debian | candidate-only | 150 lexical + 18 synthetic dense candidates | 4 threads | 80 warm-ups | 400 timed calls
+PASS deterministic results and six distinct documents. p50 3.023 ms, p95 19.111 ms, p99 25.404 ms
+PASS MCP stdio handshake, discovery, read, redaction, rejected write/path/tenant, ping
+PASS fixture search, abstention, proposal, verifier, embedding shape
+18 TS/TSX transformed

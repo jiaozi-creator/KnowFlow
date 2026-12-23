@@ -1,0 +1,16 @@
+services:
+  fixture:
+    image: python:3.12-alpine
+    command: ["python", "/fixture.py"]
+    volumes:
+      - ./tools/fixture.py:/fixture.py:ro
+  backend-api:
+    environment:
+      AI_PROVIDER: openai-compatible
+      AI_API_KEY: fixture-only
+      AI_BASE_URL: http://fixture:8181/v1
+      AI_EMBEDDING_MODEL: fixture-vector-v1
+      AI_CHAT_MODEL: fixture-review-v1
+    depends_on:
+      fixture:
+        condition: service_started
